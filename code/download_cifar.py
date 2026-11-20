@@ -24,6 +24,6 @@ if __name__ == "__main__":
     ap.add_argument(
         "--root",
         default=str(Path(__file__).resolve().parent.parent / "data"),
-        help="CIFAR root (default: <repo>/code/data, same as train_cifar.py)",
+        help="CIFAR root (default: <repo>/data, same as train_cifar.py)",
     )
     download(ap.parse_args().root)
