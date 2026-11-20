@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproducible two-stage SR-Adam experiment runner.
 #
-# Run from an isolated Git worktree:
+# Run directly from the repository checkout; generated outputs are git-ignored:
 #   bash scripts/run_experiments.sh all
 #   RUN_ID=paper-rerun-01 bash scripts/run_experiments.sh theory
 #   RUN_ID=paper-rerun-01 bash scripts/run_experiments.sh empirical

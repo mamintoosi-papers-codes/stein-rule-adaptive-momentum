@@ -54,7 +54,7 @@ Run the lightweight tests and theory checks before a full experiment:
 
     python code/test_optimizer_factory.py
     python code/test_sr_adam.py
-    python -m unittest code/test_tune_helper.py
+    (cd code && python -m unittest -v test_tune_helper)
     python code/verify_theory.py
     python code/verify_theory2.py
 

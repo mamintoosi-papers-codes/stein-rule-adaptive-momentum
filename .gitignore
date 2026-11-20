@@ -24,10 +24,6 @@ figs/*
 !figs/.gitkeep
 run_logs/*
 !run_logs/.gitkeep
-results/*
-!results/.gitkeep
-logs/*
-!logs/.gitkeep
 reports/REPORT_for_Arashi/
 tmp/
 
