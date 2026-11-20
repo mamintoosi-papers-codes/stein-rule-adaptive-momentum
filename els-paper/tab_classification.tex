@@ -1,0 +1,19 @@
+% Tabular rows updated from the selective reproduction bundle (2026-11-18).
+% These rows compare standard AdamW (AMSGrad disabled) with SR-Adam.
+% GCN rows are retained from the earlier experiment and were not rerun in the
+% selective 2026-11-18 reproduction bundle.
+\begin{tabular}{llrrccc}
+\toprule
+Dataset & Model & $n$ & $p$ & $K$ & AdamW & SR-Adam \\
+\midrule
+Digits & logistic & 1797 & 64 & 10 & 95.1 & \textbf{95.5} \\
+Breast Cancer & logistic & 569 & 30 & 2 & 95.9 & \textbf{96.9} \\
+Breast Cancer & MLP & 569 & 30 & 2 & 97.4 & 96.7 \\
+Ionosphere & logistic & 351 & 34 & 2 & 86.1 & \textbf{88.0} \\
+Iris & logistic & 150 & 4 & 3 & 96.0 & 95.1 \\
+\midrule
+Cora & GCN & 2708 & 1433 & 7 & 78.6 & \textbf{78.9} \\
+CiteSeer & GCN & 3327 & 3703 & 6 & 64.7 & \textbf{65.0} \\
+PubMed & GCN & 19717 & 500 & 3 & 76.6 & 76.6 \\
+\bottomrule
+\end{tabular}
