@@ -42,7 +42,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
-PAPER = HERE.parent / "paper"
+PAPER = HERE.parent / "els-paper"
 FIGS = HERE.parent / "figs"
 PAPER.mkdir(exist_ok=True)
 
