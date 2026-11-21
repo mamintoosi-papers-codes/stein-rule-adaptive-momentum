@@ -409,11 +409,19 @@ def write_tex(reg_rows, clf_rows):
         sr = 100.0 * float(r["sradam"])
         aw_s = f"{aw:.1f}"
         sr_s = f"{sr:.1f}"
-        bold = r"\textbf{" + sr_s + "}" if r.get("win_sradam") else sr_s
+        if sr > aw:
+            bold_aw = aw_s
+            bold_sr = r"\textbf{" + sr_s + "}"
+        elif aw > sr:
+            bold_aw = r"\textbf{" + aw_s + "}"
+            bold_sr = sr_s
+        else:
+            bold_aw = aw_s
+            bold_sr = sr_s
         K = r.get("K", r.get("classes", "---"))
         lines.append(
             f"{nm} & {model} & {r.get('n', '---')} & {r.get('p', '---')} & {K} & "
-            f"{aw_s} & {bold} \\\\"
+            f"{bold_aw} & {bold_sr} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}"]
     (PAPER / "tab_classification.tex").write_text("\n".join(lines) + "\n")
