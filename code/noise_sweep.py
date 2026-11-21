@@ -49,7 +49,7 @@ from tune_helper import add_tuning_args, run_tuning
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
-PAPER = HERE.parent / "paper"
+PAPER = HERE.parent / "els-paper"
 for p in (OUT, PAPER):
     p.mkdir(parents=True, exist_ok=True)
 
@@ -315,7 +315,7 @@ def main():
 
     def fmt_reg(r):
         gap = r["paired_diff"]
-        gap_s = f"\${gap:+.4f}\$"
+        gap_s = f"${gap:+.4f}$"
         if gap > 0:
             gap_s = r"$\bm{" + f"{gap:+.4f}" + r"}$"
         aw = float(r["adamw"]); sr = float(r["sradam"])
@@ -331,7 +331,7 @@ def main():
 
     def fmt_clf(r):
         gap_pp = 100 * r["paired_diff"]
-        gap_s = f"\${gap_pp:+.1f}\$pp"
+        gap_s = f"${gap_pp:+.1f}$pp
         if gap_pp > 0:
             gap_s = r"$\bm{" + f"{gap_pp:+.1f}" + r"}$pp"
         aw = 100 * float(r["adamw"]); sr = 100 * float(r["sradam"])
