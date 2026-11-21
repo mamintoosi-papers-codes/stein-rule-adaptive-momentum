@@ -1,0 +1,17 @@
+run_id=sradam-full-20261120-01
+started=2026-11-20T16:39:01+03:30
+commit=4750227a77f21ba09f107660354155f9e8dfbe50
+branch=main
+python=Python 3.12.13
+skip_gnn=0
+run_cnn=1
+gpu_cooldown_seconds=180
+status=PASS
+.12.0+cu130
+cuda_available=True
+gpu=NVIDIA GeForce RTX 3090
+theory_status=PASS
+theory_finished=2026-11-20T16:59:12+03:30
+empirical_status=PASS
+empirical_finished=2026-11-21T09:26:09+03:30
+finished=2026-11-21T09:26:09+03:30
