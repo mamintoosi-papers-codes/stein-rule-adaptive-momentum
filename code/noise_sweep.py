@@ -315,22 +315,34 @@ def main():
 
     def fmt_reg(r):
         gap = r["paired_diff"]
-        gap_s = f"${gap:+.4f}$"
+        gap_s = f"\${gap:+.4f}\$"
         if gap > 0:
             gap_s = r"$\bm{" + f"{gap:+.4f}" + r"}$"
+        aw = float(r["adamw"]); sr = float(r["sradam"])
+        aw_s = f"{aw:.4f}"; sr_s = f"{sr:.4f}"
+        if aw < sr:
+            aw_s = r"\textbf{" + aw_s + "}"
+        elif sr < aw:
+            sr_s = r"\textbf{" + sr_s + "}"
         return (
             f"{pretty(r['problem'])} & {r['noise']:.1f} & "
-            f"{r['adamw']:.4f} & {r['sradam']:.4f} & {gap_s} \\\\"
+            f"{aw_s} & {sr_s} & {gap_s} \\\\"
         )
 
     def fmt_clf(r):
         gap_pp = 100 * r["paired_diff"]
-        gap_s = f"${gap_pp:+.1f}$pp"
+        gap_s = f"\${gap_pp:+.1f}\$pp"
         if gap_pp > 0:
             gap_s = r"$\bm{" + f"{gap_pp:+.1f}" + r"}$pp"
+        aw = 100 * float(r["adamw"]); sr = 100 * float(r["sradam"])
+        aw_s = f"{aw:.1f}"; sr_s = f"{sr:.1f}"
+        if aw > sr:
+            aw_s = r"\textbf{" + aw_s + "}"
+        elif sr > aw:
+            sr_s = r"\textbf{" + sr_s + "}"
         return (
             f"{pretty(r['problem'])} & {r['noise']:.1f} & "
-            f"{100*r['adamw']:.1f} & {100*r['sradam']:.1f} & {gap_s} \\\\"
+            f"{aw_s} & {sr_s} & {gap_s} \\\\"
         )
 
     for r in reg:
