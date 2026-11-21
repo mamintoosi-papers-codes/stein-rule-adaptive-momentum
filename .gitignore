@@ -37,3 +37,11 @@ tmp/
 Thumbs.db
 .vscode/
 .idea/
+
+# LaTeX build artifacts
+els-paper/*.aux
+els-paper/*.bbl
+els-paper/*.blg
+els-paper/*.out
+els-paper/*.synctex.gz
+els-paper/*.abs
