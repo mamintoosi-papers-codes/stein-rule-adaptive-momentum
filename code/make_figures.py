@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGS = os.path.join(HERE, "..", "figs")
 OUT = os.path.join(HERE, "..", "out")
-PAPER = os.path.join(HERE, "..", "paper")
+PAPER = os.path.join(HERE, "..", "els-paper")
 
 plt.rcParams.update({
     "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 7.5,
