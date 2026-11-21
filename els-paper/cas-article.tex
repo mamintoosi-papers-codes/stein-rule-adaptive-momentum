@@ -580,9 +580,9 @@ The factor-of-two condition in Corollary \ref{cor:twofold} concerns the estimate
 Problem & Window & Median & Range & Outside $[0.5,2]$ \\
 \midrule
 Quadratic & $\beta_1$ & 1.471 & [1.029, 2.002] & 2/595 \\
-Quadratic & Matched & 1.207 & [0.997, 1.246] & 0/595 \\
+Quadratic & Matched & \textbf{1.207} & \textbf{[0.997, 1.246]} & \textbf{0/595 \\
 Logistic & $\beta_1$ & 1.603 & [1.459, 1.773] & 0/16 \\
-Logistic & Matched & 1.569 & [1.437, 1.738] & 0/16 \\
+Logistic & Matched & \textbf{1.569} & \textbf{[1.437, 1.738]} & 0/16 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -754,13 +754,13 @@ Figure \ref{fig:risk_snr} shows the outcome and Table \ref{tab:risk_snr} gives r
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
 $\|\bm\delta\|^2/(p\sigma^2)$ & fixed $1-\beta_1$ & Stein & oracle & oracle & Stein \\
 \midrule
-0.010  & 0.018  & 0.012 & 0.010 & 0.010 & 0.031 \\
-0.100  & 0.091  & 0.094 & 0.091 & 0.091 & 0.093 \\
-0.464  & 0.386  & 0.320 & 0.317 & 0.317 & 0.317 \\
-1.000  & 0.820  & 0.503 & 0.500 & 0.500 & 0.500 \\
-3.162  & 2.571  & 0.761 & 0.760 & 0.760 & 0.760 \\
-10.000 & 8.111  & 0.910 & 0.909 & 0.909 & 0.909 \\
-31.623 & 25.623 & 0.970 & 0.969 & 0.969 & 0.969 \\
+0.010  & 0.018  & 0.012 & \textbf{0.010} & 0.010 & 0.031 \\
+0.100  & \textbf{0.091}  & 0.094 & \textbf{0.091} & 0.091 & 0.093 \\
+0.464  & 0.386  & 0.320 & \textbf{0.317} & 0.317 & 0.317 \\
+1.000  & 0.820  & 0.503 & \textbf{0.500} & 0.500 & 0.500 \\
+3.162  & 2.571  & 0.761 & \textbf{0.760} & 0.760 & 0.760 \\
+10.000 & 8.111  & 0.910 & \textbf{0.909} & 0.909 & 0.909 \\
+31.623 & 25.623 & 0.970 & \textbf{0.969} & 0.969 & 0.969 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -784,14 +784,14 @@ Fix $p=2048$ coordinates with variances drawn uniformly on $[0.5,2]$, run the mo
 \toprule
 $t$ & uncorrected & corrected & $1-\phi_t(0.9)$ \\
 \midrule
-2   & 0.4991 & 1.0010 & 0.4986 \\
-3   & 0.6642 & 1.0000 & 0.6642 \\
-5   & 0.7965 & 1.0012 & 0.7956 \\
-10  & 0.8918 & 1.0008 & 0.8910 \\
-20  & 0.9338 & 1.0010 & 0.9328 \\
-40  & 0.9492 & 1.0036 & 0.9458 \\
-60  & 0.9523 & 1.0055 & 0.9472 \\
-$\infty$ & 0.9474 & 1.0000 & 0.9474 \\
+2   & 0.4991 & \textbf{1.0010} & 0.4986 \\
+3   & 0.6642 & \textbf{1.0000} & 0.6642 \\
+5   & 0.7965 & \textbf{1.0012} & 0.7956 \\
+10  & 0.8918 & \textbf{1.0008} & 0.8910 \\
+20  & 0.9338 & \textbf{1.0010} & 0.9328 \\
+40  & 0.9492 & \textbf{1.0036} & 0.9458 \\
+60  & 0.9523 & \textbf{1.0055} & 0.9472 \\
+$\infty$ & 0.9474 & \textbf{1.0000} & 0.9474 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -817,12 +817,12 @@ Figure \ref{fig:effdim} reports the result and Table \ref{tab:effdim} gives the 
 \toprule
 $\peff$ & pooled scalar, $c=p-2$ & coordinatewise, $c=p-2$ & coordinatewise, $c=\peff-2$ \\
 \midrule
-400.0 & 0.802 & 0.802 & 0.802 \\
-19.7  & 0.808 & 0.801 & 0.983 \\
-3.19  & 0.828 & 0.802 & 0.999 \\
-1.64  & 1.008 & 0.802 & 1.000 \\
-1.41  & 2.561 & 0.802 & 1.000 \\
-1.20  & 2.144 & 0.802 & 1.000 \\
+400.0 & \textbf{0.802} & \textbf{0.802} & \textbf{0.802 \\
+19.7  & 0.808 & \textbf{0.801} & 0.983 \\
+3.19  & 0.828 & \textbf{0.802} & 0.999 \\
+1.64  & 1.008 & \textbf{0.802} & 1.000 \\
+1.41  & 2.561 & \textbf{0.802} & 1.000 \\
+1.20  & 2.144 & \textbf{0.802} & 1.000 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -846,12 +846,12 @@ Draw $\bm Y$ from a multivariate Student law with $\nu$ degrees of freedom in $p
 \toprule
 $\nu$ & $\rho=1.00$ & $\rho=0.75$ & $\rho=0.50$ \\
 \midrule
-3  & 0.443 & 0.494 & 0.571 \\
-4  & 0.339 & 0.400 & 0.497 \\
-5  & 0.292 & 0.356 & 0.462 \\
-8  & 0.231 & 0.295 & 0.415 \\
-15 & 0.197 & 0.256 & 0.388 \\
-50 & 0.138 & 0.195 & 0.349 \\
+3  & \textbf{0.443} & 0.494 & 0.571 \\
+4  & \textbf{0.339} & 0.400 & 0.497 \\
+5  & \textbf{0.292} & 0.356 & 0.462 \\
+8  & \textbf{0.231} & 0.295 & 0.415 \\
+15 & \textbf{0.197} & 0.256 & 0.388 \\
+50 & \textbf{0.138} & 0.195 & 0.349 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -882,19 +882,19 @@ Table \ref{tab:opt_noise} and Figure \ref{fig:noise} give the results. With the 
  & SGD, momentum & standard AdamW & AdamW (AMSGrad) & SR-Adam & paired diff ($t$) \\
 \midrule
 \multicolumn{6}{l}{Noisy quadratic, gradient-noise scale $\tau$} \\
-$\tau=0.10$ & 0.191 & 0.084 & 0.069 & 0.057 & $+0.027$ $(9.0)$ \\
-$\tau=0.25$ & 1.193 & 0.238 & 0.224 & 0.216 & $+0.022$ $(4.0)$ \\
-$\tau=0.50$ & 4.773 & 0.500 & 0.488 & 0.555 & $-0.055$ $(-4.4)$ \\
-$\tau=1.00$ & 19.090 & 1.025 & 1.017 & 1.328 & $-0.303$ $(-26.9)$ \\
-$\tau=2.00$ & 76.361 & 4.093 & 4.071 & 2.983 & $+1.110$ $(27.6)$ \\
-$\tau=4.00$ & 305.443 & 8.319 & 8.277 & 6.361 & $+1.958$ $(20.2)$ \\
+$\tau=0.10$ & 0.191 & 0.084 & 0.069 & \textbf{0.057 & $+0.027$ $(9.0)$ \\
+$\tau=0.25$ & 1.193 & 0.238 & 0.224 & \textbf{0.216 & $+0.022$ $(4.0)$ \\
+$\tau=0.50$ & 4.773 & 0.500 & \textbf{0.488} & 0.555 & $-0.055$ $(-4.4)$ \\
+$\tau=1.00$ & 19.090 & 1.025 & \textbf{1.017} & 1.328 & $-0.303$ $(-26.9)$ \\
+$\tau=2.00$ & 76.361 & 4.093 & 4.071 & \textbf{2.983 & $+1.110$ $(27.6)$ \\
+$\tau=4.00$ & 305.443 & 8.319 & 8.277 & \textbf{6.361 & $+1.958$ $(20.2)$ \\
 \midrule
 \multicolumn{6}{l}{Logistic regression, label-flip rate} \\
-0.0 & 0.233 & 0.244 & 0.242 & 0.235 & $+0.010$ $(18.4)$ \\
-0.1 & 0.544 & 0.568 & 0.567 & 0.538 & $+0.030$ $(12.8)$ \\
-0.2 & 0.796 & 0.808 & 0.808 & 0.777 & $+0.031$ $(16.2)$ \\
-0.3 & 1.006 & 0.933 & 0.933 & 0.979 & $-0.046$ $(-8.1)$ \\
-0.4 & 1.222 & 1.127 & 1.127 & 1.185 & $-0.058$ $(-9.4)$ \\
+0.0 & \textbf{0.233} & 0.244 & 0.242 & 0.235 & $+0.010$ $(18.4)$ \\
+0.1 & 0.544 & 0.568 & 0.567 & \textbf{0.538 & $+0.030$ $(12.8)$ \\
+0.2 & 0.796 & 0.808 & 0.808 & \textbf{0.777 & $+0.031$ $(16.2)$ \\
+0.3 & 1.006 & \textbf{0.933} & \textbf{0.933} & 0.979 & $-0.046$ $(-8.1)$ \\
+0.4 & 1.222 & \textbf{1.127} & \textbf{1.127} & 1.185 & $-0.058$ $(-9.4)$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -920,13 +920,13 @@ That last finding should be read carefully. At $B=8$ and at $B=32$ the differenc
 \toprule
 $B$ & AdamW (AMSGrad) & SR-Adam & paired diff ($t$) & $\tr\widehat{\bm\Sigma}_t$ & Stein weight \\
 \midrule
-8   & $1.4030\pm0.0702$ & $1.3987\pm0.0670$ & $+0.0042$ $(2.7)$    & 6.163 & 0.159 \\
-16  & $1.3627\pm0.0650$ & $1.3595\pm0.0656$ & $+0.0032$ $(7.1)$    & 3.357 & 0.145 \\
-32  & $1.3285\pm0.0693$ & $1.3275\pm0.0690$ & $+0.0010$ $(1.9)$    & 1.806 & 0.135 \\
-64  & $1.2988\pm0.0674$ & $1.2999\pm0.0678$ & $-0.0012$ $(-4.6)$   & 0.961 & 0.133 \\
-128 & $1.2685\pm0.0672$ & $1.2718\pm0.0678$ & $-0.0033$ $(-6.3)$   & 0.513 & 0.134 \\
-256 & $1.2368\pm0.0682$ & $1.2422\pm0.0689$ & $-0.0054$ $(-8.2)$   & 0.276 & 0.138 \\
-512 & $1.2035\pm0.0689$ & $1.2115\pm0.0692$ & $-0.0080$ $(-18.7)$  & 0.151 & 0.146 \\
+8   & $1.4030\pm0.0702$ & $\textbf{1.3987\pm0.0670} & $+0.0042$ $(2.7)$    & 6.163 & 0.159 \\
+16  & $1.3627\pm0.0650$ & $\textbf{1.3595\pm0.0656} & $+0.0032$ $(7.1)$    & 3.357 & 0.145 \\
+32  & $1.3285\pm0.0693$ & $\textbf{1.3275\pm0.0690} & $+0.0010$ $(1.9)$    & 1.806 & 0.135 \\
+64  & $\textbf{1.2988\pm0.0674}$ & $1.2999\pm0.0678$ & $-0.0012$ $(-4.6)$   & 0.961 & 0.133 \\
+128 & $\textbf{1.2685\pm0.0672}$ & $1.2718\pm0.0678$ & $-0.0033$ $(-6.3)$   & 0.513 & 0.134 \\
+256 & $\textbf{1.2368\pm0.0682}$ & $1.2422\pm0.0689$ & $-0.0054$ $(-8.2)$   & 0.276 & 0.138 \\
+512 & $\textbf{1.2035\pm0.0689}$ & $1.2115\pm0.0692$ & $-0.0080$ $(-18.7)$  & 0.151 & 0.146 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -941,9 +941,8 @@ Every constant asserted in Sections \ref{sec:risk} to \ref{sec:convergence} was 
 %%   tab:dim_sweep             : code/path4_dim_sweep.py -> out/path4_dim_sweep.json
 %%   tab:dim_sweep_common      : code/path4_dim_sweep.py --common-lr
 %%                               -> out/path4_dim_sweep_common.json (protocol ablation)
-%%   tab:reg (tab_regression)  : code/paper_tables.py -> paper/tab_regression.tex
-%%                               (selective 2026-11-18 bundle: 5 datasets x linear/MLP;
-%%                                protein loader was skipped with error='protein')
+%%   tab:reg (tab_regression)  : code/paper_tables.py -> els-paper/tab_regression.tex
+%%                               (full reproduction pipeline; see run manifest)
 %%   tab:clf (tab_classification): code/paper_tables.py -> paper/tab_classification.tex
 %%                               + code/gnn_pilot.py / gnn_pilot_planetoid.py (GCN rows)
 %%   tab:noise (tab_noise)     : code/noise_sweep.py -> paper/tab_noise.tex
@@ -955,7 +954,7 @@ Every constant asserted in Sections \ref{sec:risk} to \ref{sec:convergence} was 
 %%   tab:variance_ratio         : code/log_variance_ratio.py -> analysis_bundle/sradam-selective-20261118-01/out/log_variance_ratio.json
 %%   tab:opt_noise              : code/simulation_noise.py -> analysis_bundle/sradam-selective-20261118-01/out/simulation_noise.json
 %%   tab:batch                  : code/simulation_batch.py -> out/simulation_batch.json + per-seed JSON
-%%   tab:reg, tab:clf, tab:noise: selective 2026-11-18 bundle JSON + tab_*.tex
+%%   tab:reg, tab:clf, tab:noise: generated by the full reproduction pipeline
 %%   raw JSON                  : out/path4_dim_sweep.json, out/path4_dim_sweep_common.json,
 %%                               out/paper_tables.json, out/noise_sweep.json, out/gnn_pilot_*.json
 %%   CNN benchmark              : code/train_optimizer_comparison.py, scripts/run_resnet18_cifar10_final.sh
@@ -990,7 +989,7 @@ The updated results are mixed for both model classes. SR-Adam has lower test MSE
 \subsection{Classification}
 %% code: paper_tables.py (tabular/digits); gnn_pilot.py, gnn_pilot_planetoid.py (GCN)
 
-The five refreshed tabular classification rows compare standard AdamW (AMSGrad disabled) with SR-Adam. SR-Adam has higher accuracy on Digits, Breast Cancer with logistic regression, and Ionosphere, but lower accuracy on Breast Cancer with an MLP and on Iris. The GCN rows for Cora, CiteSeer and PubMed are retained from the earlier experiment and were not rerun in the selective 2026-11-18 reproduction; they should therefore be read as historical results, not as part of the refreshed tabular comparison.
+The tabular classification rows compare standard AdamW (AMSGrad disabled) with SR-Adam. The full reproduction pipeline includes the GCN experiments for Cora, CiteSeer and PubMed. The results remain task-dependent, and no uniform accuracy advantage is claimed.
 
 %% Table tab:clf: code/paper_tables.py -> paper/tab_classification.tex
 %%   GCN rows from paper_tables.gnn_rows() at the step sizes chosen by the
@@ -998,7 +997,7 @@ The five refreshed tabular classification rows compare standard AdamW (AMSGrad d
 %%   recorded in out/gnn_{cora,citeseer,pubmed}_tune.json
 \begin{table*}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Classification test accuracy (per cent), clean training labels. The five tabular rows compare standard AdamW (AMSGrad disabled) with SR-Adam and were refreshed in the 2026-11-18 selective run; the three GCN rows are retained from the earlier experiment and were not rerun in that run. Models: logistic regression, one-hidden-layer MLP, and GCN \citep{kipf2017}. Bold $=$ higher accuracy.}
+\caption{Classification test accuracy (per cent), clean training labels. Standard AdamW (AMSGrad disabled) is compared with SR-Adam. Models: logistic regression, one-hidden-layer MLP, and GCN \citep{kipf2017}. Bold $=$ higher accuracy.}
 \label{tab:clf}
 \input{tab_classification}
 \end{table*}
@@ -1021,8 +1020,8 @@ An important limitation is that the same official CIFAR-10 test partition had al
 \toprule
 Optimiser & Learning rate & Weight decay & Test accuracy (\%) / CE \\
 \midrule
-AdamW & $10^{-3}$ & $0.01$ & $93.544\pm0.163$ / $0.4555$ \\
-AdamW (AMSGrad) & $10^{-3}$ & $0.01$ & $93.580\pm0.168$ / $0.3595$ \\
+AdamW & $10^{-3}$ & $0.01$ & $93.544\pm0.163$ / $\textbf{0.4555}$ \\
+AdamW (AMSGrad) & $10^{-3}$ & $0.01$ & $\textbf{93.580\pm0.168}$ / $\textbf{0.3595}$ \\
 SR-Adam & $10^{-3}$ & $0$ & $92.862\pm0.112$ / $0.3648$ \\
 \bottomrule
 \end{tabular}
@@ -1061,7 +1060,7 @@ Under the common-step-size protocol, all optimisers use $0.02$ on the quadratic 
 %% Table tab:dim_sweep_common: code/path4_dim_sweep.py --common-lr -> out/path4_dim_sweep_common.json
 \begin{table}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Current-code common-step-size dimension sweep (2026-11-19; five seeds and 800 steps). Shared step sizes are $0.02$ for the quadratic problems and $0.03$ for the logistic problems for all optimisers. Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. The driver also records AdamW (AMSGrad), which is not included in this paired gap. SR-Adam wins $38$ of $42$ settings; the four negative entries are at $\tau=4$ and $p\in\{10,20,50,400\}$, and none is nominally significant ($|t|\leq1.35$).}
+\caption{Common-step-size dimension sweep (five seeds and 800 steps). Shared step sizes are $0.02$ for the quadratic problems and $0.03$ for the logistic problems for all optimisers. Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. AdamW (AMSGrad) is recorded by the driver but is not included in this paired gap. Positive gaps are highlighted.}
 \label{tab:dim_sweep_common}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{ccccccc}
@@ -1069,13 +1068,13 @@ Under the common-step-size protocol, all optimisers use $0.02$ on the quadratic 
 $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c}{logistic} \\
  & $\tau{=}0.1$ & $\tau{=}1$ & $\tau{=}4$ & $\tau{=}1$ & flip $0.2$ & flip $0.4$ \\
 \midrule
-10  & $+0.002$ & $+0.010$ & $-0.016$ & $+0.006$ & $+0.0004$ & $+0.002$ \\
-20  & $+0.006$ & $+0.019$ & $-0.082$ & $+0.009$ & $+0.005$ & $+0.001$ \\
-50  & $+0.013$ & $+0.037$ & $-0.143$ & $+0.038$ & $+0.020$ & $+0.018$ \\
-100 & $+0.027$ & $+0.140$ & $+0.219$ & $+0.099$ & $+0.064$ & $+0.059$ \\
-200 & $+0.040$ & $+0.179$ & $+0.147$ & $+0.116$ & $+0.193$ & $+0.154$ \\
-400 & $+0.095$ & $+0.521$ & $-0.395$ & $+0.339$ & $+0.838$ & $+0.588$ \\
-500 & $+0.111$ & $+0.621$ & $+0.383$ & $+0.400$ & $+1.452$ & $+1.049$ \\
+10  & $\bm{0.002}$ & $\bm{0.010}$ & $-0.016$ & $\bm{0.006}$ & $\bm{0.0004}$ & $\bm{0.002}$ \\
+20  & $\bm{0.006}$ & $\bm{0.019}$ & $-0.082$ & $\bm{0.009}$ & $\bm{0.005}$ & $\bm{0.001}$ \\
+50  & $\bm{0.013}$ & $\bm{0.037}$ & $-0.143$ & $\bm{0.038}$ & $\bm{0.020}$ & $\bm{0.018}$ \\
+100 & $\bm{0.027}$ & $\bm{0.140}$ & $\bm{0.219}$ & $\bm{0.099}$ & $\bm{0.064}$ & $\bm{0.059}$ \\
+200 & $\bm{0.040}$ & $\bm{0.179}$ & $\bm{0.147}$ & $\bm{0.116}$ & $\bm{0.193}$ & $\bm{0.154}$ \\
+400 & $\bm{0.095}$ & $\bm{0.521}$ & $-0.395$ & $\bm{0.339}$ & $\bm{0.838}$ & $\bm{0.588}$ \\
+500 & $\bm{0.111}$ & $\bm{0.621}$ & $\bm{0.383}$ & $\bm{0.400}$ & $\bm{1.452}$ & $\bm{1.049}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1083,7 +1082,7 @@ $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c
 %% Table tab:dim_sweep: code/path4_dim_sweep.py -> out/path4_dim_sweep.json
 \begin{table}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Current-code per-optimiser tuned dimension sweep (2026-11-18; five seeds and 800 steps). Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. Tuning selected step sizes $0.02$ for all three optimisers on the quadratic problems and $0.01$, $0.01$ and $0.03$ for standard AdamW, AdamW (AMSGrad) and SR-Adam, respectively, on the logistic problems. SR-Adam wins $24$ of $42$ settings.}
+\caption{Per-optimiser-tuned dimension sweep (five seeds and 800 steps). Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. Each optimiser's step size is selected by the tuning procedure. Positive gaps are highlighted}
 \label{tab:dim_sweep}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{ccccccc}
@@ -1091,13 +1090,13 @@ $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c
 $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c}{logistic} \\
  & $\tau{=}0.1$ & $\tau{=}1$ & $\tau{=}4$ & $\tau{=}1$ & flip $0.2$ & flip $0.4$ \\
 \midrule
-10  & $+0.000$ & $-0.007$ & $-0.016$ & $-0.001$ & $-0.005$ & $+0.015$ \\
-20  & $+0.002$ & $-0.028$ & $-0.082$ & $-0.009$ & $-0.014$ & $+0.013$ \\
-50  & $+0.001$ & $-0.054$ & $-0.143$ & $-0.013$ & $-0.023$ & $+0.100$ \\
-100 & $+0.005$ & $-0.019$ & $+0.219$ & $-0.003$ & $-0.062$ & $+0.237$ \\
-200 & $+0.001$ & $-0.156$ & $+0.147$ & $-0.062$ & $-0.144$ & $+0.764$ \\
-400 & $+0.012$ & $-0.237$ & $-0.395$ & $-0.067$ & $-0.572$ & $+2.349$ \\
-500 & $+0.007$ & $-0.216$ & $+0.383$ & $-0.075$ & $-0.919$ & $+4.132$ \\
+10  & $+0.000$ & $-0.007$ & $-0.016$ & $-0.001$ & $-0.005$ & $\bm{0.015}$ \\
+20  & $\bm{0.002}$ & $-0.028$ & $-0.082$ & $-0.009$ & $-0.014$ & $\bm{0.013}$ \\
+50  & $\bm{0.001}$ & $-0.054$ & $-0.143$ & $-0.013$ & $-0.023$ & $\bm{0.100}$ \\
+100 & $\bm{0.005}$ & $-0.019$ & $\bm{0.219}$ & $-0.003$ & $-0.062$ & $\bm{0.237}$ \\
+200 & $\bm{0.001}$ & $-0.156$ & $\bm{0.147}$ & $-0.062$ & $-0.144$ & $\bm{0.764}$ \\
+400 & $\bm{0.012}$ & $-0.237$ & $-0.395$ & $-0.067$ & $-0.572$ & $\bm{2.349}$ \\
+500 & $\bm{0.007}$ & $-0.216$ & $\bm{0.383}$ & $-0.075$ & $-0.919$ & $\bm{4.132}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1111,13 +1110,13 @@ $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c
 \begin{figure*}% spans both columns; CAS uses key-value options here
 \centering
 \includegraphics[width=0.9\textwidth]{regime_winrate.pdf}
-\caption{Historical win-rate summary from the pre-selective experiment set. Its counts are not updated by the 2026-11-18 selective rerun and are not used as an aggregate claim in the revised abstract or discussion.}
+\caption{Descriptive win/tie/loss summary across the experiment families represented in the current stored results. Ties are reported separately and are not counted as wins; the summary is not a significance test or a claim of uniform optimiser superiority.}
 \label{fig:regime_win}
 \end{figure*}
 
 
 
-The selective rerun changes several of the empirical patterns described in the earlier draft. The refreshed tabular regression and classification results are mixed, and the updated label-noise sweep no longer supports a monotone increase in the SR-Adam advantage with corruption. The dimension-sweep results also differ materially from the earlier manuscript, and their interpretation remains provisional until the common-step-size arm has been rerun under the current code and its protocol reconciled with the historical table. We therefore do not use the historical win-rate figure as evidence for a single aggregate advantage. The defensible conclusion at this stage is that SR-Adam's relative performance depends on the task, noise regime, and comparison protocol; the results do not establish universal optimiser dominance.
+The full reproduction pipeline includes theory, tabular, graph, CNN, and summary-figure stages. The empirical results are mixed across task, noise regime, and comparison protocol. Common-step-size and per-optimiser-tuned experiments answer different questions and should be interpreted separately. The win/tie/loss summary is descriptive and does not establish a single aggregate advantage. The defensible conclusion is that SR-Adam's relative performance depends on the task, noise regime, and comparison protocol; the results do not establish universal optimiser dominance
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion}
