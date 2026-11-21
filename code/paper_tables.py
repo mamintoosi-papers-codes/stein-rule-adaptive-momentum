@@ -51,7 +51,7 @@ from tune_helper import (add_tuning_args, run_tuning, Stopwatch, EarlyStopper,
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
-PAPER = HERE.parent / "paper"
+PAPER = HERE.parent / "els-paper"
 DATA = HERE.parent / "data"
 for p in (OUT, PAPER):
     p.mkdir(parents=True, exist_ok=True)
