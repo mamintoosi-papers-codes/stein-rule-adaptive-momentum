@@ -331,7 +331,7 @@ def main():
 
     def fmt_clf(r):
         gap_pp = 100 * r["paired_diff"]
-        gap_s = f"${gap_pp:+.1f}$pp
+        gap_s = f"${gap_pp:+.1f}$pp"
         if gap_pp > 0:
             gap_s = r"$\bm{" + f"{gap_pp:+.1f}" + r"}$pp"
         aw = 100 * float(r["adamw"]); sr = 100 * float(r["sradam"])
