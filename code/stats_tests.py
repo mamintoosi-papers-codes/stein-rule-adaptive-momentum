@@ -18,8 +18,9 @@ What it computes, per family of cells:
   * Wilcoxon signed-rank test on the per-seed differences where they are stored;
   * Holm correction across the cells of each family (applied to the p values
     that are available: Wilcoxon when raw seeds exist, otherwise the t test);
-  * win / tie / loss counts with an explicit tie tolerance instead of counting
-    ties as wins (the current win-rate figure counts ties as wins).
+  * win / tie / loss counts with an explicit tie tolerance; the three outcomes
+    are counted separately, and ties are not counted as wins in the win rate
+    (the current win-rate figure follows the same rule).
 
 Two special blocks requested by the diagnostic:
 
