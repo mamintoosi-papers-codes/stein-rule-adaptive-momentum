@@ -914,7 +914,7 @@ That last finding should be read carefully. At $B=8$ and at $B=32$ the differenc
 
 \begin{table*}[t]% spans both columns; CAS uses key-value options here
 \centering
-\caption{Batch-size study over five seeds and 1500 steps. Terminal training losses are means $\pm$ standard deviations; the paired difference is AdamW (AMSGrad) minus SR-Adam, with its $t$ statistic. The noise trace and realised Stein weight are also reported. Bold marks a lower SR-Adam mean and is descriptive, not a significance marker.}
+\caption{Batch-size study over five seeds and 1500 steps. Terminal training losses are means $\pm$ standard deviations; the paired difference is AdamW (AMSGrad) minus SR-Adam, with its $t$ statistic. The noise trace and realised Stein weight are also reported. Bold marks the lowest mean terminal loss in each row; it is descriptive and not a significance marker.}
 \label{tab:batch}
 \begin{tabular}{lccrcc}
 \toprule
@@ -933,7 +933,7 @@ $B$ & AdamW (AMSGrad) & SR-Adam & paired diff ($t$) & $\tr\widehat{\bm\Sigma}_t$
 
 \subsection{Verification of the analytical constants}
 
-Every constant asserted in Sections \ref{sec:risk} to \ref{sec:convergence} was checked against a Monte Carlo evaluation before being written down. The identity \eqref{eq:master_identity} agrees with a direct evaluation of the risk difference to within four combined standard errors at $3\times10^{6}$ replicates. The empirical sign change of the risk difference lies at or beyond the upper endpoint of \eqref{eq:master_window} in every configuration tested, confirming that the window is sufficient and, in the heteroscedastic case, conservative. The threshold in Corollary \ref{cor:twofold} is located between $\hat\sigma^2=1.95$ and $\hat\sigma^2=2.05$. The displacement bound \eqref{eq:displacement} is attained to six decimal places. The closed form \eqref{eq:variance_bias} agrees with the simulated bias at every iteration examined, and the pooled variance estimator has standard deviation proportional to $p^{-1/2}$ across a $256$-fold range of $p$, with the product $p^{1/2}\,\mathrm{sd}$ varying by a factor of $1.12$.
+Every constant asserted in Sections \ref{sec:risk} to \ref{sec:convergence} was checked against a Monte Carlo evaluation before being written down. The identity \eqref{eq:master_identity} agrees with a direct evaluation of the risk difference to within four combined standard errors at $3\times10^{6}$ replicates. The empirical sign change of the risk difference lies at or beyond the upper endpoint of \eqref{eq:master_window} in every configuration tested, confirming that the window is sufficient and, in the heteroscedastic case, conservative. The threshold in Corollary \ref{cor:twofold} is located between $\hat\sigma^2=1.95$ and $\hat\sigma^2=2.05$. The displacement bound in Lemma \ref{lem:displacement} is attained to six decimal places. The closed form \eqref{eq:variance_bias} agrees with the simulated bias at every iteration examined, and the pooled variance estimator has standard deviation proportional to $p^{-1/2}$ across a $256$-fold range of $p$, with the product $p^{1/2}\,\mathrm{sd}$ varying by a factor of $1.12$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Empirical evaluation — code provenance (not printed)
