@@ -45,3 +45,5 @@ els-paper/*.blg
 els-paper/*.out
 els-paper/*.synctex.gz
 els-paper/*.abs
+els-paper/*.fdb_latexmk
+els-paper/*.fls
