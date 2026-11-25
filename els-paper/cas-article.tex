@@ -98,7 +98,7 @@
 \nonumnote{The two authors contributed equally to this work.}
 
 \begin{abstract}
-In neural network training and other machine learning tasks, adaptive stochastic gradient methods form their search direction by averaging the current mini-batch gradient with a running average of past gradients, using a weight fixed in advance by a decay hyperparameter. We show that this direction is exactly a shrinkage estimator of the population gradient, with a deterministic weight, and we ask what weight minimises its conditional quadratic risk. The answer is a positive-part Stein rule whose constant is set by the dimension of the parameter block and whose statistic is the current gradient standardised by the coordinatewise gradient-noise variance. We give a dominance theorem that covers heteroscedastic noise, an estimated scale matrix and an arbitrary diagonal loss weighting in one statement, and we show that the loss weighting decides whether the nominal dimension or an effective dimension governs the admissible constant. Because the rule needs a variance estimate, we analyse a natural candidate built from the moments an adaptive optimiser already maintains. We derive its finite-iteration bias in closed form and obtain an exactly unbiased untruncated correction; the implemented estimate is clipped at zero to ensure a nonnegative scale. Under elliptically contoured gradient noise the dominance window contracts by an explicitly computable factor, equal to one minus twice the reciprocal degrees of freedom for the multivariate Student law. The resulting algorithm, SR-Adam, provides a risk-based momentum rule for neural network training. We analyse it as a biased stochastic approximation and establish a non-convex convergence bound whose residual term is the time-averaged squared bound on its conditional bias. On shrinkage-active steps, this bound is controlled by the largest coordinatewise gradient-noise variance in the block: it scales exactly as the inverse batch size when the true scale is used, while for the clipped plug-in scale we establish a lower bound of the same order, without claiming a matching upper bound. Monte Carlo studies numerically verify the analytical constants. Controlled optimisation experiments, in which each baseline is given its own tuned step size, show that the relative performance of SR-Adam is regime-dependent and do not establish a uniform advantage over adaptive baselines.
+Adaptive stochastic-gradient optimizers form their search direction by combining the current mini-batch gradient with an exponential moving average of past gradients, using a decay-controlled weight. We show that this direction is exactly a shrinkage estimator of the population gradient, with a deterministic weight, and we ask what weight minimises its conditional quadratic risk. The answer is a positive-part Stein rule whose constant is set by the dimension of the parameter block and whose statistic is the current gradient standardised by the coordinatewise gradient-noise variance. We give a dominance theorem that covers heteroscedastic noise, an estimated scale matrix and an arbitrary diagonal loss weighting in one statement, and we show that the loss weighting decides whether the nominal dimension or an effective dimension governs the admissible constant. Because the rule needs a variance estimate, we analyse a natural candidate built from the moments an adaptive optimiser already maintains. We derive its finite-iteration bias in closed form and obtain an exactly unbiased untruncated correction; the implemented estimate is clipped at zero to ensure a nonnegative scale. Under elliptically contoured gradient noise the dominance window contracts by an explicitly computable factor, equal to one minus twice the reciprocal degrees of freedom for the multivariate Student law. The resulting algorithm, SR-Adam, provides a risk-based momentum rule for neural network training. We analyse it as a biased stochastic approximation and establish a non-convex convergence bound whose residual term is the time-averaged squared bound on its conditional bias. On shrinkage-active steps, this bound is controlled by the largest coordinatewise gradient-noise variance in the block: it scales exactly as the inverse batch size when the true scale is used, while for the clipped plug-in scale we establish a lower bound of the same order, without claiming a matching upper bound. Monte Carlo studies numerically verify the analytical constants. Across the five experiment families, SR-Adam shows gains in several estimation-heavy and noise-corrupted settings, particularly controlled quadratic problems under Gaussian and Student noise. The controlled logistic results also show that performance depends materially on the step-size protocol.
 \end{abstract}
 
 % No graphical abstract accompanies this manuscript.
@@ -568,7 +568,7 @@ with a small $\omega$, in the manner of the covariance shrinkage of \citet{ledoi
 
 \subsubsection{Trajectory calibration of the variance estimate}
 
-The factor-of-two condition in Corollary \ref{cor:twofold} concerns the estimated scale relative to the true gradient-noise variance. We therefore ran a separate trajectory diagnostic that records the pooled, clipped estimate divided by the true pooled variance during optimization. Table \ref{tab:variance_ratio} reports the median and range of this ratio. For the quadratic problem, the standard $\beta_1$-window estimate approaches the upper edge of the factor-of-two interval, with only two of 595 recorded time points outside it; the matched-horizon variant is more tightly calibrated. On the logistic problem, both variants remain inside the interval at all 16 probe points. The logistic reference variance is estimated from 12 independent mini-batches at each probe. These results are descriptive diagnostics rather than guarantees under (A5), and the main experiments use the $\beta_1$-window estimator.
+The factor-of-two condition in Corollary \ref{cor:twofold} concerns the estimated scale relative to the true gradient-noise variance. We therefore ran a separate trajectory diagnostic that records the pooled, clipped estimate divided by the true pooled variance during optimization. Table \ref{tab:variance_ratio} reports the median and range of this ratio; a ratio of one is ideal. For the quadratic problem, the standard $\beta_1$-window estimate approaches the upper edge of the factor-of-two interval, with only two of 595 recorded time points outside it; the matched-horizon variant is more tightly calibrated. On the logistic problem, both variants remain inside the interval at all 16 probe points. The logistic reference variance is estimated from 12 independent mini-batches at each probe. These results are descriptive diagnostics rather than guarantees under (A5), and the main experiments use the $\beta_1$-window estimator.
 
 \begin{table}[t]
 \centering
@@ -580,9 +580,9 @@ The factor-of-two condition in Corollary \ref{cor:twofold} concerns the estimate
 Problem & Window & Median & Range & Outside $[0.5,2]$ \\
 \midrule
 Quadratic & $\beta_1$ & 1.471 & [1.029, 2.002] & 2/595 \\
-Quadratic & Matched & \textbf{1.207} & \textbf{[0.997, 1.246]} & \textbf{0/595 }\\
+Quadratic & Matched & 1.207 & [0.997, 1.246] & 0/595\\
 Logistic & $\beta_1$ & 1.603 & [1.459, 1.773] & 0/16 \\
-Logistic & Matched & \textbf{1.569} & \textbf{[1.437, 1.738]} & 0/16 \\
+Logistic & Matched & 1.569 & [1.437, 1.738] & 0/16 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -711,7 +711,7 @@ The residual term is not merely a proof artefact: a biased direction can leave a
 
 \begin{proposition}
 \label{prop:batch}
-Suppose the mini-batch of size $B$ is drawn with replacement from $\mathcal D$, so that $\bm\Sigma_t=\bm\Sigma^{(1)}_t/B$ for the single-sample conditional covariance $\bm\Sigma^{(1)}_t$. At a shrinkage-active step, if the scale matrix in \eqref{eq:displacement} is the true one, $\widehat{\bm\Sigma}_t=\bm\Sigma_t$, then
+Suppose the mini-batch of size $B$ is drawn with replacement from $\mathcal D$, so that $\bm\Sigma_t=\bm\Sigma^{(1)}_t/B$ for the single-sample conditional covariance $\bm\Sigma^{(1)}_t$. At a shrinkage-active step, if the scale matrix in Lemma \ref{lem:displacement} is the true one, $\widehat{\bm\Sigma}_t=\bm\Sigma_t$, then
 \begin{equation}
 B^2_t=c_t\lambda_{\max}(\bm\Sigma_t)=\frac{c_t\lambda_{\max}\bigl(\bm\Sigma^{(1)}_t\bigr)}{B},
 \end{equation}
@@ -746,7 +746,7 @@ Figure \ref{fig:risk_snr} shows the outcome and Table \ref{tab:risk_snr} gives r
 
 \begin{table}
 \centering
-\caption{Conditional risk relative to the raw mini-batch gradient, and direction weights, at selected signal-to-noise ratios. Each entry is an average over $2\times10^{5}$ replicates.}
+\caption{Relative conditional risk and direction weights for the fixed Adam interpolation, the Stein rule and the oracle rule at selected signal-to-noise ratios. Each entry is averaged over $2\times10^{5}$ replicates; lower relative risk is better.}
 \label{tab:risk_snr}
 \begin{tabular}{lccccc}
 \toprule
@@ -754,13 +754,13 @@ Figure \ref{fig:risk_snr} shows the outcome and Table \ref{tab:risk_snr} gives r
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
 $\|\bm\delta\|^2/(p\sigma^2)$ & fixed $1-\beta_1$ & Stein & oracle & oracle & Stein \\
 \midrule
-0.010  & 0.018  & 0.012 & \textbf{0.010} & 0.010 & 0.031 \\
-0.100  & \textbf{0.091}  & 0.094 & \textbf{0.091} & 0.091 & 0.093 \\
-0.464  & 0.386  & 0.320 & \textbf{0.317} & 0.317 & 0.317 \\
-1.000  & 0.820  & 0.503 & \textbf{0.500} & 0.500 & 0.500 \\
-3.162  & 2.571  & 0.761 & \textbf{0.760} & 0.760 & 0.760 \\
-10.000 & 8.111  & 0.910 & \textbf{0.909} & 0.909 & 0.909 \\
-31.623 & 25.623 & 0.970 & \textbf{0.969} & 0.969 & 0.969 \\
+0.010  & 0.018  & \textbf{0.012} & 0.010 & 0.010 & 0.031 \\
+0.100  & \textbf{0.091}  & 0.094 & 0.091 & 0.091 & 0.093 \\
+0.464  & 0.386  & \textbf{0.320} & 0.317 & 0.317 & 0.317 \\
+1.000  & 0.820  & \textbf{0.503} & 0.500 & 0.500 & 0.500 \\
+3.162  & 2.571  & \textbf{0.761} & 0.760 & 0.760 & 0.760 \\
+10.000 & 8.111  & \textbf{0.910} & 0.909 & 0.909 & 0.909 \\
+31.623 & 25.623 & \textbf{0.970} & 0.969 & 0.969 & 0.969 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -811,7 +811,7 @@ Figure \ref{fig:effdim} reports the result and Table \ref{tab:effdim} gives the 
 
 \begin{table*}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Risk under the standardised loss relative to the raw gradient, at the two ends of the heteroscedasticity range, for $p=400$ and $\|\bm\delta\|^2_{\bm\Sigma^{-1}}/p=4$.}
+\caption{Risk under the standardised loss relative to the raw gradient, at selected effective dimensions across the heteroscedasticity range, for $p=400$ and $\|\bm\delta\|^2_{\bm\Sigma^{-1}}/p=4$.}
 \label{tab:effdim}
 \begin{tabular}{lccc}
 \toprule
@@ -840,7 +840,7 @@ Draw $\bm Y$ from a multivariate Student law with $\nu$ degrees of freedom in $p
 
 \begin{table}
 \centering
-\caption{Risk relative to the raw gradient under multivariate Student gradient noise with $p=300$.}
+\caption{Relative risk of the Stein rule under multivariate Student gradient noise ($p=300$), for the safety factors shown; lower values indicate greater risk reduction.}
 \label{tab:heavy}
 \begin{tabular}{lccc}
 \toprule
@@ -914,7 +914,7 @@ That last finding should be read carefully. At $B=8$ and at $B=32$ the differenc
 
 \begin{table*}[t]% spans both columns; CAS uses key-value options here
 \centering
-\caption{Batch-size study over five seeds and 1500 steps. Losses are means with standard deviations across seeds; the paired difference is AdamW (AMSGrad) minus SR-Adam, with its $t$ statistic.}
+\caption{Batch-size study over five seeds and 1500 steps. Terminal training losses are means $\pm$ standard deviations; the paired difference is AdamW (AMSGrad) minus SR-Adam, with its $t$ statistic. The noise trace and realised Stein weight are also reported. Bold marks a lower SR-Adam mean and is descriptive, not a significance marker.}
 \label{tab:batch}
 \begin{tabular}{lccrcc}
 \toprule
@@ -1053,14 +1053,14 @@ Table \ref{tab:noise} and Figure \ref{fig:noise_sweep} isolate the effect of cor
 \subsubsection{Dimension and controlled noise}
 %% code: path4_dim_sweep.py  (also phase_diagram.py for the wider grid)
 
-The controlled family is intended to examine the high-dimensional claim of Sections \ref{sec:risk} and \ref{sec:convergence}. It compares standard AdamW (AMSGrad disabled) with SR-Adam on quadratic and multinomial-logistic problems over $p\in\{10,20,50,100,$ $200,400,500\}$. The driver also records AdamW (AMSGrad), but the paired gaps in both tables are specifically standard AdamW minus SR-Adam. We report two distinct step-size protocols on the same five seeds, 800 steps and 42-cell problem grid.
+The controlled family is intended to examine the high-dimensional claim of Sections \ref{sec:risk} and \ref{sec:convergence}. It compares standard AdamW (AMSGrad disabled) with SR-Adam on quadratic and multinomial-logistic problems over $p\in\{10,20,50,100,$ $200,400,500\}$. The paired gaps in both tables are specifically standard AdamW (AMSGrad disabled) minus SR-Adam. We report two distinct step-size protocols on the same five seeds, 800 steps and 42-cell problem grid.
 
 Under the common-step-size protocol, all optimisers use $0.02$ on the quadratic problems and $0.03$ on the logistic problems. SR-Adam has the lower terminal loss in $38$ of $42$ settings; the four exceptions are the $\tau=4$ Gaussian-noise cells at $p\in\{10,20,50,400\}$. None of these four losses is nominally significant in the paired $t$-test ($|t|\leq1.35$). Under per-optimiser tuning, SR-Adam wins $24$ of $42$ settings: all seven dimensions at $\tau=0.1$ and $\tau=1$, all seven under Student-$t$ noise, three of seven at $\tau=4$, and none of the fourteen logistic label-noise settings. The common-step-size and tuned protocols agree exactly on all 28 quadratic cells. Their 14 logistic cells differ because common-LR uses $0.03$ for all optimisers, whereas tuning selects $0.01$ for standard AdamW and AdamW (AMSGrad) and $0.03$ for SR-Adam. Consequently, SR-Adam wins all 14 logistic cells under common-LR but loses all 14 under per-optimiser tuning. Using paired $t$-tests with Holm correction across the 42 cells, $14$ common-step-size differences remain significant, all favouring SR-Adam. Under per-optimiser tuning, $17$ differences remain significant: seven favour SR-Adam and ten favour standard AdamW. This reversal demonstrates material sensitivity to the step-size protocol; the two win counts must not be combined or presented as evidence of a protocol-independent advantage.
 
 %% Table tab:dim_sweep_common: code/path4_dim_sweep.py --common-lr -> out/path4_dim_sweep_common.json
 \begin{table}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Common-step-size dimension sweep (five seeds and 800 steps). Shared step sizes are $0.02$ for the quadratic problems and $0.03$ for the logistic problems for all optimisers. Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. AdamW (AMSGrad) is recorded by the driver but is not included in this paired gap. Positive gaps are highlighted.}
+\caption{Common-step-size dimension sweep (five seeds and 800 steps). Shared step sizes are $0.02$ for the quadratic problems and $0.03$ for the logistic problems for all optimisers. Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. Positive gaps are highlighted.}
 \label{tab:dim_sweep_common}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{ccccccc}
@@ -1082,7 +1082,7 @@ $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c
 %% Table tab:dim_sweep: code/path4_dim_sweep.py -> out/path4_dim_sweep.json
 \begin{table}% spans both columns; CAS uses key-value options here
 \centering
-\caption{Per-optimiser-tuned dimension sweep (five seeds and 800 steps). Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. Each optimiser's step size is selected by the tuning procedure. Positive gaps are highlighted}
+\caption{Per-optimiser-tuned dimension sweep (five seeds and 800 steps). Entries are paired terminal-loss gaps, standard AdamW (AMSGrad disabled) minus SR-Adam; positive values favour SR-Adam. Each optimiser's step size is selected by the tuning procedure. Positive gaps are highlighted.}
 \label{tab:dim_sweep}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{ccccccc}
