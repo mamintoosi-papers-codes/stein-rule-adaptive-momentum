@@ -656,11 +656,12 @@ Let $\bm d_t$ be the direction selected by Algorithm \ref{alg:sradam}. Define th
 B_t=
 \begin{cases}
 \{c_t\lambda_{\max}(\widehat{\bm\Sigma}_t)\}^{1/2},
-& \text{if the Stein branch is active},\\
+& \text{if the Stein branch is active.}\\
 2G(1-w_t),
-& \text{if the Adam weight is used, including warm-up and gate-closed steps}.
+& \text{\vtop{\hbox{if the Adam weight is used,}\hbox{including warm-up and}\hbox{ gate-closed steps.}}}
 \end{cases}
 \end{equation}
+
 Then, almost surely,
 \begin{equation}
 \|\bm d_t-\bm g_t\|\le B_t,
