@@ -47,3 +47,6 @@ els-paper/*.synctex.gz
 els-paper/*.abs
 els-paper/*.fdb_latexmk
 els-paper/*.fls
+
+# Private manuscript files (kept locally and in Git history)
+/els-paper/
