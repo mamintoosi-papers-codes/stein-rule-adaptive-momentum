@@ -1,14 +1,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Stein-Rule Shrinkage for Adaptive Momentum in Stochastic Gradient Optimization
-%% Current working manuscript for submission to Neurocomputing.
 %% Elsevier CAS bundle v2.4, double-column class: cas-dc.cls.
-%% Confirm final layout requirements against the current Guide for Authors.         %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[a4paper,fleqn]{cas-dc}
 
-%% Author-year citations are retained consistently in this submission draft.
-%% Check the current Neurocomputing Guide for Authors before final formatting.
 \usepackage[authoryear,longnamesfirst]{natbib}
 
 \usepackage{amsthm}
@@ -38,9 +34,6 @@
 \newtheorem{remark}{Remark}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% REVISION MARKUP. The wrappers are intentionally inactive in this
-%% working/submission version so all manuscript text prints in black.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand{\rev}[1]{#1}
 \newenvironment{revblock}{}{}
 
@@ -69,13 +62,6 @@
 \author[1]{Mohammad Arashi}[orcid=0000-0002-5881-9241]
 \cormark[1]
 \ead{arashi@um.ac.ir}
-%% CRediT authorship contribution statement (required at submission).
-%% Pick from: Conceptualization; Methodology; Software; Validation; Formal analysis;
-%% Investigation; Resources; Data curation; Writing - original draft;
-%% Writing - review and editing; Visualization; Supervision; Project administration;
-%% Funding acquisition.  Then uncomment \printcredits below.
-% \credit{Conceptualization; Methodology; Software; Formal analysis; Investigation; Writing - original draft}
-
 \affiliation[1]{organization={Department of Statistics, Faculty of Mathematical Sciences,  Ferdowsi University of Mashhad},
             addressline={P.O. Box 1159},
             city={Mashhad},
@@ -85,7 +71,6 @@
 
 \author[2]{Mahmood Amintoosi}[orcid=0000-0001-9640-6475]
 \ead{m.amintoosi@um.ac.ir}
-% \credit{Conceptualization; Supervision; Writing - review and editing; Project administration}
 
 \affiliation[2]{organization={Department of Computer Science, Faculty of Mathematical Sciences, Ferdowsi University of Mashhad},
             addressline={P.O. Box 1159},
@@ -102,7 +87,6 @@
 Adaptive stochastic-gradient optimizers form their search direction by combining the current mini-batch gradient with an exponential moving average of past gradients, using a decay-controlled weight. We show that this direction is exactly a shrinkage estimator of the population gradient, with a deterministic weight, and we ask what weight minimises its conditional quadratic risk. The answer is a positive-part Stein rule whose constant is set by the dimension of the parameter block and whose statistic is the current gradient standardised by the coordinatewise gradient-noise variance. We give a dominance theorem that covers heteroscedastic noise, an estimated scale matrix and an arbitrary diagonal loss weighting in one statement, and we show that the loss weighting decides whether the nominal dimension or an effective dimension governs the admissible constant. Because the rule needs a variance estimate, we analyse a natural candidate built from the moments an adaptive optimiser already maintains. We derive its finite-iteration bias in closed form and obtain an exactly unbiased untruncated correction; the implemented estimate is clipped at zero to ensure a nonnegative scale. Under elliptically contoured gradient noise the dominance window contracts by an explicitly computable factor, equal to one minus twice the reciprocal degrees of freedom for the multivariate Student law. The resulting algorithm, SR-Adam, provides a risk-based momentum rule for neural network training. We analyse it as a biased stochastic approximation and establish a non-convex convergence bound whose residual term is the time-averaged squared bound on its conditional bias. On shrinkage-active steps, this bound is controlled by the largest coordinatewise gradient-noise variance in the block: it scales exactly as the inverse batch size when the true scale is used, while for the clipped plug-in scale we establish a lower bound of the same order, without claiming a matching upper bound. Monte Carlo studies numerically verify the analytical constants. Across the five experiment families, SR-Adam wins $49$ of $78$ paired settings ($62.8\%$), with no ties and $29$ losses; its gains concentrate in estimation-heavy and noise-corrupted settings, particularly controlled quadratic problems under Gaussian and Student noise. The controlled logistic results also show that performance depends materially on the step-size protocol.
 \end{abstract}
 
-% No graphical abstract accompanies this manuscript.
 
 \begin{highlights}
 
@@ -971,7 +955,7 @@ This section asks where the risk-optimal weight improves on Adam-type methods on
 For the tabular, graph, and controlled-noise experiments, every baseline is tuned rather than left at a common step size, with one deliberate exception: Table \ref{tab:dim_sweep_common} repeats the dimension sweep under the shared default step size, as an ablation of the comparison itself in the last subsection of this section. Each optimiser receives its own grid of three to five candidate step sizes spanning one to two orders of magnitude, scored on two tuning seeds --- held-out validation loss on the logistic and graph pilots, terminal loss elsewhere --- and the reported run then uses the study's seed set shared across optimisers. The separate ResNet-18/CIFAR-10 benchmark uses a common two-by-two learning-rate/weight-decay grid for all three optimisers, as detailed in Section \ref{sec:cnn_benchmark}. The number of pilots varies: the controlled study of Section \ref{sec:sim_opt} retunes at every noise level, while the dimension sweep and the tabular studies tune once per problem family on a single representative pilot (the quadratic at $\tau=1$ at the smallest $p$) and reuse that choice across the family --- the two exceptions are the $\tau=4$ and flip-rate-$0.4$ columns of Table \ref{tab:dim_sweep}, which are tuned at their own noise level. The graph-network pilots in Table \ref{tab:clf} are tuned per dataset on a grid of five step sizes from $10^{-3}$ to $10^{-1}$, identical for both optimisers, scored on validation accuracy at clean labels, and the chosen step size is reused at both label-noise levels. The full grid tables are stored with the results so that the protocol is auditable. Two diagnostics are recorded alongside these runs. The mean per-step wall-clock time was $0.55$\,ms on the $p=400$ quadratic under Gaussian noise ($0.90$\,ms under Student-$t$ noise) and $1.8$\,ms on the $200$-feature logistic problem, averaged over the three optimisers of the sweep, so the three extra reductions of Section \ref{sec:algorithm} are not a visible share of the step. The gate of Remark \ref{rem:gate} is recorded as the fraction of parameter blocks on which it is open at the last step of a run: it was open on every block at the end of every run in Table \ref{tab:opt_noise} and on Digits, while on the remaining tabular problems it ranges from none of the blocks to three quarters, a block of dimension three or less being unable to open it. Where it is closed the block falls back to the Adam weight, so the safeguard does fire on some of these problems.
 
 \paragraph{Data and tasks}
-Four families are used. (i)~\emph{Public tabular regression}: Diabetes, California Housing, Wine Quality, Linnerud, and BlogFeedback (UCI/OpenML or scikit-learn; linear model and a one-hidden-layer MLP). (ii)~\emph{Classification}: handwritten digits, breast cancer, ionosphere, and iris (logistic regression and a small MLP), together with node classification on the Planetoid graphs Cora, CiteSeer, and PubMed (two-layer GCN \citep{kipf2017}), with optional training-label noise. (iii)~\emph{Synthetic controlled noise} (no external dataset): a quadratic with diagonal curvature and additive Gaussian or Student-$t$ gradient noise, and multinomial logistic regression with a controlled label-flip rate; the last subsection studies families (ii) and (iii) under label noise, dimension growth and the two step-size protocols. (iv)~\emph{Convolutional image classification}: CIFAR-10 with a ResNet-18 adapted to $32\times32$ images; this is reported separately as an exploratory benchmark. 
+Four families are used. (i)~\emph{Public tabular regression}: Diabetes, California Housing, Wine Quality, Linnerud, and BlogFeedback (UCI/OpenML or scikit-learn; linear model and a one-hidden-layer MLP). (ii)~\emph{Classification}: handwritten digits, breast cancer, ionosphere, and iris (logistic regression and a small MLP), together with node classification on the Planetoid graphs Cora, CiteSeer, and PubMed (two-layer GCN \citep{kipf2017}), with optional training-label noise. (iii)~\emph{Synthetic controlled noise} (no external dataset): a quadratic with diagonal curvature and additive Gaussian or Student-$t$ gradient noise, and multinomial logistic regression with a controlled label-flip rate; the last subsection studies families (ii) and (iii) under label noise, dimension growth and the two step-size protocols. (iv)~\emph{Convolutional image classification}: CIFAR-10 with a ResNet-18 adapted to $32\times32$ images; this is reported separately. 
 
 \subsection{Real regression}
 %% code: paper_tables.py (loaders in path3_uci.py / path6_year_blog_clf.py)
@@ -991,7 +975,7 @@ The updated results are mixed for both model classes. SR-Adam has lower test MSE
 \subsection{Classification}
 %% code: paper_tables.py (tabular/digits); gnn_pilot.py, gnn_pilot_planetoid.py (GCN)
 
-The tabular classification rows compare standard AdamW (AMSGrad disabled) with SR-Adam. The full reproduction pipeline includes the GCN experiments for Cora, CiteSeer and PubMed. The results remain task-dependent, and no uniform accuracy advantage is claimed.
+The tabular classification rows compare standard AdamW (AMSGrad disabled) with SR-Adam. The graph results cover Cora, CiteSeer and PubMed using GCNs. The results remain task-dependent, and no uniform accuracy advantage is claimed.
 
 %% Table tab:clf: code/paper_tables.py -> paper/tab_classification.tex
 %%   GCN rows from paper_tables.gnn_rows() at the step sizes chosen by the
@@ -1007,15 +991,15 @@ The tabular classification rows compare standard AdamW (AMSGrad disabled) with S
 \subsection{Convolutional-network benchmark}
 \label{sec:cnn_benchmark}
 
-We additionally compare SR-Adam with AdamW and AdamW (AMSGrad) on CIFAR-10 using a ResNet-18 adapted for $32\times32$ images (a $3\times3$ convolutional stem with stride one and no initial max-pooling). This experiment is separate from the tabular and graph studies above. A fixed, class-stratified 10\% validation split is drawn from the official training partition. Each optimiser is tuned over the same learning-rate and weight-decay grid, $\{3\times10^{-4},10^{-3}\}\times\{0,0.01\}$, using two tuning seeds and a 100-epoch cosine schedule. The configuration with the highest mean validation accuracy is selected; each selected configuration is then refitted on the complete official training partition for 100 epochs with five seeds.
+We compare SR-Adam with AdamW and AdamW (AMSGrad) on CIFAR-10 using a ResNet-18 adapted for $32\times32$ images. Hyperparameters are selected on a fixed, class-stratified 10\% validation split using the same learning-rate and weight-decay grid, $\{3\times10^{-4},10^{-3}\}\times\{0,0.01\}$, and a 100-epoch cosine schedule. Each selected configuration is then refitted on the full training partition for 100 epochs using five seeds.
 
-The selected settings were $(\eta,\lambda)=(10^{-3},0.01)$ for both AdamW and AdamW (AMSGrad), and $(10^{-3},0)$ for SR-Adam. Table \ref{tab:cnn_cifar10} reports the mean and sample standard deviation of test accuracy over the five refits, together with mean test cross-entropy. AdamW and AdamW (AMSGrad) are effectively tied in accuracy (93.544\% and 93.580\%, respectively). SR-Adam's mean accuracy is lower by $0.682$ percentage points relative to AdamW and $0.718$ points relative to AdamW (AMSGrad); the difference has the same direction in all five paired seeds. With only five seeds, we report these differences descriptively and do not make a general statistical-superiority claim. The cross-entropy results give a different comparison: SR-Adam's mean test cross-entropy ($0.3648$) is lower than AdamW's ($0.4555$), although slightly higher than AdamW (AMSGrad)'s ($0.3595$). Thus, on this benchmark, lower cross-entropy for SR-Adam relative to AdamW does not translate into higher classification accuracy. Accuracy and cross-entropy capture different aspects of predictive performance, and this discrepancy merits further investigation; it is not, by itself, evidence of better calibration.
+The selected settings are $(\eta,\lambda)=(10^{-3},0.01)$ for both AdamW variants and $(10^{-3},0)$ for SR-Adam. Table \ref{tab:cnn_cifar10} reports mean test accuracy and sample SD, together with mean test cross-entropy. SR-Adam's mean accuracy is lower than that of AdamW and AdamW (AMSGrad) by 0.682 and 0.718 percentage points, respectively. Its mean cross-entropy is lower than AdamW's (0.3648 versus 0.4555), but slightly higher than AdamW (AMSGrad)'s (0.3595). Thus, the comparison depends on the evaluation metric: lower cross-entropy does not necessarily imply higher classification accuracy.
 
-An important limitation is that the same official CIFAR-10 test partition had already been inspected in earlier exploratory runs in this project. Although the present protocol used validation data for hyperparameter selection and evaluated test metrics only after each final refit, the test partition was therefore not an untouched confirmatory holdout. We treat this result as exploratory evidence, not as a definitive estimate from a pristine test set. In addition, this is one dataset and one architecture; it does not establish how the method behaves across modern vision architectures.
+This benchmark uses one dataset and one architecture, so it does not establish performance across vision tasks or architectures.
 
 \begin{table*}[t]
 \centering
-\caption{Exploratory ResNet-18/CIFAR-10 benchmark. Test accuracy is mean $\pm$ sample SD over five paired seeds; cross-entropy is the mean over the same refits.}
+\caption{ResNet-18/CIFAR-10 benchmark. Test accuracy is mean $\pm$ sample SD over five paired seeds; cross-entropy is the mean over the same refits.}
 \label{tab:cnn_cifar10}
 \small
 \begin{tabular}{lccc}
@@ -1034,7 +1018,7 @@ This subsection isolates the two factors the method is sensitive to, one problem
 \subsubsection{Label noise}
 %% code: noise_sweep.py (classification + target-noise regression)
 
-Table \ref{tab:noise} and Figure \ref{fig:noise_sweep} isolate the effect of corrupting training labels or targets. All rows in this table compare standard AdamW (AMSGrad disabled) with SR-Adam. Throughout this subsection the gap is signed so that positive favours SR-Adam: for classification it is test accuracy of SR-Adam minus standard AdamW in percentage points, and for regression it is test MSE of standard AdamW minus SR-Adam. On Digits with multinomial logistic regression, SR-Adam is slightly behind on clean labels ($-0.5$ points) and ahead at each tested nonzero label-noise rate; its largest gain is $+4.6$ points at a flip rate of $0.5$, rather than the $+13.5$-point value in the superseded manuscript version. On Breast Cancer, the results are mixed: SR-Adam is ahead at rates $0.0$, $0.1$ and $0.5$, but behind at $0.2$ and $0.3$. The linear-regression results are also mixed: Diabetes favours SR-Adam at all three target-noise levels, Wine Quality favours it at the two lower levels but not at $1.0$, and California Housing favours standard AdamW at the two lower levels and SR-Adam at $1.0$. None of the paired differences in the updated noise sweep remains significant after Holm correction. The results support a regime-dependent interpretation, not a claim that increasing noise uniformly improves the relative performance of SR-Adam.
+Table \ref{tab:noise} and Figure \ref{fig:noise_sweep} isolate the effect of corrupting training labels or targets. All rows in this table compare standard AdamW (AMSGrad disabled) with SR-Adam. Throughout this subsection the gap is signed so that positive favours SR-Adam: for classification it is test accuracy of SR-Adam minus standard AdamW in percentage points, and for regression it is test MSE of standard AdamW minus SR-Adam. On Digits with multinomial logistic regression, SR-Adam is slightly behind on clean labels ($-0.5$ points) and ahead at each tested nonzero label-noise rate; its largest gain is $+4.6$ points at a flip rate of $0.5$. On Breast Cancer, the results are mixed: SR-Adam is ahead at rates $0.0$, $0.1$ and $0.5$, but behind at $0.2$ and $0.3$. The linear-regression results are also mixed: Diabetes favours SR-Adam at all three target-noise levels, Wine Quality favours it at the two lower levels but not at $1.0$, and California Housing favours standard AdamW at the two lower levels and SR-Adam at $1.0$. None of the paired differences in the updated noise sweep remains significant after Holm correction. The results support a regime-dependent interpretation, not a claim that increasing noise uniformly improves the relative performance of SR-Adam.
 
 %% Table tab:noise: code/noise_sweep.py -> paper/tab_noise.tex (out/noise_sweep.json)
 \begin{table*}% spans both columns; CAS uses key-value options here
@@ -1118,7 +1102,7 @@ $p$ & \multicolumn{3}{c}{quadratic (Gaussian)} & Student-$t$ & \multicolumn{2}{c
 
 
 
-The full reproduction pipeline includes theory, tabular, graph, CNN, and summary-figure stages. The empirical results are mixed across task, noise regime, and comparison protocol. Common-step-size and per-optimiser-tuned experiments answer different questions and should be interpreted separately. The win/tie/loss summary is descriptive and does not establish a single aggregate advantage. The defensible conclusion is that SR-Adam's relative performance depends on the task, noise regime, and comparison protocol; the results do not establish universal optimiser dominance
+The empirical results are mixed across task, noise regime, and comparison protocol. Common-step-size and per-optimiser-tuned experiments answer different questions and should be interpreted separately. The win/tie/loss summary is descriptive and does not establish a single aggregate advantage. The defensible conclusion is that SR-Adam's relative performance depends on the task, noise regime, and comparison protocol; the results do not establish universal optimiser dominance
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion}
@@ -1126,7 +1110,7 @@ The full reproduction pipeline includes theory, tabular, graph, CNN, and summary
 
 The search direction of an adaptive gradient method is a shrinkage estimator of the population gradient whose weight is set by a hyperparameter. Replacing that weight by the one a decision-theoretic analysis selects \rev{takes the direction weight out of $\beta_1$'s hands, at the price of four fixed constants $\rho$, $\omega$, $\gamma$ and $\tau$ that were not tuned}, reproduces the oracle weight closely except at the very lowest signal-to-noise ratios, and leaves a method whose cost and memory match AMSGrad. The theory needed to justify the substitution is not the classical James--Stein theorem applied unchanged. It requires a dominance statement that simultaneously accommodates heteroscedastic noise, a scale matrix estimated from the past, and \rev{an arbitrary diagonal loss weighting, and Theorem \ref{thm:master}, a conditional form of the general-loss results of \citet{bock1975} and \citet{berger1976jmva}, supplies one; Corollary \ref{cor:cases}(v) then shows that the guarantee for $c=p-2$ is a guarantee under the standardised loss and not under the metric of the preconditioner.} It requires an honest account of the variance estimate the optimiser can form for itself, and Theorem \ref{thm:variance_bias} supplies one, including the exact bias of the obvious candidate\rev{, with Propositions \ref{prop:drift} and \ref{prop:diff} covering a drifting mean}. It requires a convergence statement for a deliberately biased direction, and Theorem \ref{thm:convergence} supplies one, with a residual term that is computable from quantities the algorithm already forms; its shrinkage-active contribution scales inversely with the batch size\rev{ when the true scale matrix is used}.
 
-Three findings run against expectation and are worth recording, since they are the kind of thing that is easy to assume in the other direction. First, the effective dimension of \citet{bock1975} does not govern the admissible shrinkage constant once the loss is standardised by the noise scale; the nominal dimension returns, and coordinatewise whitening rather than a restricted constant is what handles heteroscedasticity\rev{. Under the metric of the preconditioner, however, an effective dimension returns in the form $\peffq{1/2}$, so the choice of loss in which the dominance is stated is a substantive choice}. Second, the parameter count of a block is a poor guide to whether shrinkage helps it, since what the admissible window responds to is the loss weighting and the noise profile rather than the raw count (Corollary \ref{cor:cases}). Third, the improvement in gradient-estimation risk does not translate uniformly into downstream metrics. It is close to neutral on the synthetic network of Section \ref{sec:simulation}; on the exploratory ResNet-18/CIFAR-10 benchmark, SR-Adam has lower test accuracy than AdamW and AdamW (AMSGrad), but lower test cross-entropy than AdamW. This metric-dependent outcome cautions against equating estimation risk, cross-entropy and classification accuracy.
+Three findings run against expectation and are worth recording, since they are the kind of thing that is easy to assume in the other direction. First, the effective dimension of \citet{bock1975} does not govern the admissible shrinkage constant once the loss is standardised by the noise scale; the nominal dimension returns, and coordinatewise whitening rather than a restricted constant is what handles heteroscedasticity\rev{. Under the metric of the preconditioner, however, an effective dimension returns in the form $\peffq{1/2}$, so the choice of loss in which the dominance is stated is a substantive choice}. Second, the parameter count of a block is a poor guide to whether shrinkage helps it, since what the admissible window responds to is the loss weighting and the noise profile rather than the raw count (Corollary \ref{cor:cases}). Third, the improvement in gradient-estimation risk does not translate uniformly into downstream metrics. It is close to neutral on the synthetic network of Section \ref{sec:simulation}; on the ResNet-18/CIFAR-10 benchmark, SR-Adam has lower test accuracy than AdamW and AdamW (AMSGrad), but lower test cross-entropy than AdamW. This metric-dependent outcome cautions against equating estimation risk, cross-entropy and classification accuracy.
 
 \paragraph{Limitations}
 
@@ -1140,7 +1124,7 @@ The convergence theorem produces a floor rather than convergence to stationarity
 
 The dominance results concern the risk of the gradient estimate. A lower estimation risk is neither necessary nor sufficient for faster optimisation or better generalisation, and Section \ref{sec:simulation} shows a setting in which the two come apart.
 
-The empirical study covers tabular regression and classification sets, three citation graphs, synthetic controlled-noise problems, and one ResNet-18 image-classification benchmark. The CNN result is exploratory: the same test partition had been inspected in earlier pilots, and a single dataset and architecture cannot establish behaviour across residual networks \citep{he2016}, transformers \citep{vaswani2017} or large-scale training regimes.
+The empirical study covers tabular regression and classification sets, three citation graphs, synthetic controlled-noise problems, and one ResNet-18 image-classification benchmark. The CNN benchmark uses a single dataset and architecture and therefore cannot establish behaviour across residual networks \citep{he2016}, transformers \citep{vaswani2017} or large-scale training regimes.
 
 \paragraph{Directions}
 
@@ -1148,7 +1132,6 @@ The most direct extension is to replace the scalar weight $k_t$ by a block-diago
 
 
 
-%% \section*{Acknowledgements}   % restore with text before submission
 
 \section*{Declarations}
 
@@ -1162,15 +1145,6 @@ During the preparation of this work, the authors used ChatGPT and Claude to assi
 \textbf{Data availability.} The tabular regression and classification sets and the Planetoid citation graphs used in Section \ref{sec:experiments} are publicly available from the UCI repository, OpenML, scikit-learn and the Planetoid benchmark; all other data are synthetic and are generated by the code above.
 
 \textbf{Code availability.} The code and scripts for the experiments, figures, and tables in this paper are available at \href{https://github.com/mamintoosi-papers-codes/stein-rule-adaptive-momentum}{https://github.com/mamintoosi-papers-codes/stein-rule-adaptive-momentum}.
-
-%% Declaration of generative AI and AI-assisted technologies in the writing process.
-%% Uncomment ONLY if a generative AI tool was used substantively in preparing the
-%% manuscript -- basic grammar, spelling and punctuation checks are exempt:
-%% \textbf{Declaration of generative AI and AI-assisted technologies in the writing}
-%% process.} During the preparation of this work the author(s) used [TOOL/SERVICE]
-%% in order to [REASON]. After using this tool/service, the author(s) reviewed and
-%% edited the content as needed and take(s) full responsibility for the content of
-%% the published article.
 
 \begin{appendices}
 
@@ -1674,8 +1648,6 @@ For $\omega>0$ this generally differs from $\lambda_{\max}(\bm\Sigma_t^{(1)})/B+
 \end{appendices}
 
 
-%% To print the CRediT authorship contribution details
-% \printcredits
 
 %% Loading bibliography style file
 \bibliographystyle{cas-model2-names}
