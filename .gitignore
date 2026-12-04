@@ -33,20 +33,23 @@ tmp/
 
 # Logs and editor/OS files
 *.log
+~$*
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
 # LaTeX build artifacts
-els-paper/*.aux
-els-paper/*.bbl
-els-paper/*.blg
-els-paper/*.out
-els-paper/*.synctex.gz
-els-paper/*.abs
-els-paper/*.fdb_latexmk
-els-paper/*.fls
+*.aux
+*.bbl
+*.blg
+*.synctex.gz
+*.abs
+*.fdb_latexmk
+*.fls
+*.spl
 
-# Private manuscript files (kept locally and in Git history)
-/els-paper/
+# Private manuscript files: the earlier cas-article version stays local,
+# only the Neurocomputing submission bundle is published
+/els-paper/*
+!/els-paper/neurocomputing/
