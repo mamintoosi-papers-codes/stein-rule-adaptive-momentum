@@ -49,8 +49,5 @@ Thumbs.db
 *.fls
 *.spl
 
-# Private manuscript files: the earlier cas-article version stays local,
-# only the Neurocomputing submission bundle is published
-/els-paper/*
-!/els-paper/neurocomputing/
-els-paper/neurocomputing/manuscript.out
+# Private manuscript files: the whole els-paper directory stays local
+/els-paper/
