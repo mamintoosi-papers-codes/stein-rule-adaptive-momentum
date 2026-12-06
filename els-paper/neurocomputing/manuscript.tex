@@ -13,30 +13,21 @@
 %%         pdflatex manuscript
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[final,3p,times]{elsarticle}
+\documentclass[preprint,11pt,times]{elsarticle}
+%\documentclass[final,5p,times]{elsarticle}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{mathrsfs}
 \usepackage{textcomp}
+\usepackage{algorithm}
 \usepackage{algorithmicx}
 \usepackage{algpseudocode}
 \usepackage{bm}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
-
-%% Float definition for the algorithm.
-\makeatletter
-\newcounter{algorithm}
-\renewcommand{\thealgorithm}{\arabic{algorithm}}
-\@namedef{fname@algorithm}{Algorithm}
-\@namedef{fnum@algorithm}{\fname@algorithm\nobreakspace\thealgorithm}
-\@namedef{fps@algorithm}{tbp}
-\@namedef{ftype@algorithm}{16}
-\@namedef{ext@algorithm}{loa}
-\newenvironment{algorithm*}{\@dblfloat{algorithm}}{\end@dblfloat}
-\makeatother
+\usepackage[colorlinks]{hyperref}
+\usepackage{lineno}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
@@ -114,7 +105,7 @@ Stein-rule estimation \sep Shrinkage \sep Stochastic optimization \sep Momentum 
 \end{keyword}
 
 \end{frontmatter}
-
+\linenumbers
 \section{Introduction}
 \label{sec:introduction}
 
@@ -574,7 +565,7 @@ Logistic & Matched & 1.569 & [1.437, 1.738] & 0/16 \\
 
 Algorithm \ref{alg:sradam} assembles the pieces. Apart from the current gradient itself, every quantity entering the weight $k_t$ is a function of $\bm g_1,\dots,\bm g_{t-1}$. In particular the shrinkage target $\hat{\bm m}_{t-1}$, the scale matrix $\widehat{\bm\Sigma}_t$, the effective dimension $\hat\peff$ and the constant $c_t$ are all fixed once the past is given, which is what makes the conditional risk calculation of Section \ref{sec:risk} apply verbatim at each step.
 
-\begin{algorithm*}[t]
+\begin{algorithm}[t]
 \caption{SR-Adam, applied blockwise}
 \label{alg:sradam}
 \begin{algorithmic}[1]
@@ -591,8 +582,9 @@ Algorithm \ref{alg:sradam} assembles the pieces. Apart from the current gradient
     \State $\bm Y_t\gets\bm g_t-\hat{\bm m}_{t-1}$
     \If{$t-1\ge\tau$}
       \State $\hat{\bm s}^2\gets\bigl[\hat{\bm v}_{t-1}-\hat{\bm m}_{t-1}^{2}\bigr]^{+}\big/\bigl(1-\phi_{t-1}(\beta_1)\bigr)$ 
-      \LineComment{Theorem \ref{thm:variance_bias}}
-      \State $\hat{\bm\sigma}^2\gets(1-\omega)\hat{\bm s}^2+\omega\,\mathrm{mean}(\hat{\bm s}^2)$ \LineComment{equation \eqref{eq:pooled}}
+%      \LineComment{Theorem \ref{thm:variance_bias}}
+      \Comment{Theorem \ref{thm:variance_bias}}
+      \State $\hat{\bm\sigma}^2\gets(1-\omega)\hat{\bm s}^2+\omega\,\mathrm{mean}(\hat{\bm s}^2)$ \Comment{equation \eqref{eq:pooled}}
       \State $\hat\peff\gets\mathrm{sum}(\hat{\bm\sigma}^2)\big/\max(\hat{\bm\sigma}^2)$
       \State $Q_t\gets\sum_{j}Y^2_{t,j}/(\hat\sigma^2_{j}+\epsilon)$, \quad $c_t\gets\rho\,(p-2)$
       \State $k_t\gets\bigl[1-c_t/Q_t\bigr]^{+}$ \textbf{if} $\hat\peff>2+\gamma$ \textbf{else} $w_t$
@@ -605,16 +597,19 @@ Algorithm \ref{alg:sradam} assembles the pieces. Apart from the current gradient
   \EndIf
   \State $\bar{\bm m}_t\gets\beta_1\bar{\bm m}_{t-1}+(1-\beta_1)\bm g_t$
   \State $\bar{\bm v}_t\gets\beta_2\bar{\bm v}_{t-1}+(1-\beta_2)\bm g_t^{2}$
-  \State $\bm u_t\gets\max\bigl(\bm u_{t-1},\;\bar{\bm v}_t/(1-\beta_2^{t})\bigr)$ \LineComment{running maximum, as in AMSGrad}
+  \State $\bm u_t\gets\max\bigl(\bm u_{t-1},\;\bar{\bm v}_t/(1-\beta_2^{t})\bigr)$ \Comment{running maximum, as in AMSGrad}
   \State $\bm P_t\gets\diag\bigl((\sqrt{u_{t,j}}+\epsilon)^{-1}\bigr)$
   \State $\bm\theta_{t+1}\gets(1-\alpha\lambda)\bm\theta_t-\alpha\,\bm P_t\bm d_t$
 \EndFor
 \end{algorithmic}
-\end{algorithm*}
+\end{algorithm}
+
+
+\clearpage
 
 Four features of Algorithm \ref{alg:sradam} are worth drawing out.
-
 The moments are formed from the raw gradients, not from the shrunk direction. This makes $\hat{\bm m}_{t-1}$ and the raw moment-based variance correction measurable with respect to the past. The first-moment estimate is unbiased under (A2), and the untruncated variance correction is unbiased under (A5); zero clipping and pooling modify the coordinatewise expectation of the scale estimate. Forming the moments from raw rather than shrunk directions also avoids a discrepancy between the analyzed and implemented recursions.
+
 
 The preconditioner uses the running maximum of the bias-corrected second moment, as in AMSGrad \citep{reddi2018}. In the terminology used for the experiments, this is the AMSGrad option of AdamW; the corresponding baseline is labeled AdamW (AMSGrad). The maximum makes $\bm P_t$ monotone, which Section \ref{sec:convergence} uses to control the drift of the preconditioner across steps.
 
@@ -637,7 +632,8 @@ B_t=
 \{c_t\lambda_{\max}(\widehat{\bm\Sigma}_t)\}^{1/2},
 & \text{if the Stein branch is active.}\\
 2G(1-w_t),
-& \text{\vtop{\hbox{if the Adam weight is used,}\hbox{including warm-up and}\hbox{ gate-closed steps.}}}
+& \text{if the Adam weight is used, including warm-up and gate-closed steps.}
+%& \text{\vtop{\hbox{if the Adam weight is used,}\hbox{including warm-up and}\hbox{ gate-closed steps.}}}
 \end{cases}
 \end{equation}
 
@@ -714,14 +710,16 @@ This section reports six studies. The first four verify the constants the theory
 
 Fix $p=500$, $\sigma^2=1$ and a target $\bm\delta$ with $\|\bm\delta\|^2=\mathrm{snr}\cdot p\sigma^2$, draw $\bm Y\sim\mathcal N_p(\bm\delta,\sigma^2\bm I_p)$ and evaluate the conditional risk $\E\|k\bm Y-\bm\delta\|^2$ of five weights over $2\times10^{5}$ replicates at each of $22$ values of $\mathrm{snr}$. The weights are the raw gradient $k=1$, the fixed Adam weight $k=1-\beta_1=0.1$, the oracle weight \eqref{eq:oracle_weight}, the Stein weight with known $\sigma^2$, and the Stein weight with a plug-in $\hat\sigma^2$ perturbed by the sampling spread that Theorem \ref{thm:concentration} implies.
 
-Figure \ref{fig:risk_snr} shows the outcome and Table \ref{tab:risk_snr} gives representative rows. The Stein weight is never worse than the raw gradient, as Corollary \ref{cor:cases}(i) requires. Its risk lies within one per cent of the oracle risk once the signal-to-noise ratio exceeds one half, within four per cent above one tenth, and within twenty-two per cent at the smallest ratio examined, where the raw gradient is itself a hundredfold worse than the oracle. The plug-in version is indistinguishable from the known-variance version, which is the practical content of Corollary \ref{cor:twofold}. The fixed Adam weight is close to the oracle only in a narrow band around $\mathrm{snr}\approx0.1$, which is where $\beta_1=0.9$ happens to be well calibrated, and its risk relative to the raw gradient reaches $25.6$ at $\mathrm{snr}=31.6$. The right panel explains why. The oracle weight rises from near zero to near one as the signal grows, the Stein weight tracks it almost exactly, and the fixed weight cannot.
-
 \begin{figure*}
 \centering
 \includegraphics[width=0.92\textwidth]{sim_risk_snr.pdf}
 \caption{Conditional risk relative to the raw mini-batch gradient, left, and the direction weight, right, against the signal-to-noise ratio $\|\bm\delta\|^2/(p\sigma^2)$ for $p=500$.}
 \label{fig:risk_snr}
 \end{figure*}
+
+Figure \ref{fig:risk_snr} shows the outcome and Table \ref{tab:risk_snr} gives representative rows. The Stein weight is never worse than the raw gradient, as Corollary \ref{cor:cases}(i) requires. Its risk lies within one per cent of the oracle risk once the signal-to-noise ratio exceeds one half, within four per cent above one tenth, and within twenty-two per cent at the smallest ratio examined, where the raw gradient is itself a hundredfold worse than the oracle. The plug-in version is indistinguishable from the known-variance version, which is the practical content of Corollary \ref{cor:twofold}. The fixed Adam weight is close to the oracle only in a narrow band around $\mathrm{snr}\approx0.1$, which is where $\beta_1=0.9$ happens to be well calibrated, and its risk relative to the raw gradient reaches $25.6$ at $\mathrm{snr}=31.6$. The right panel explains why. The oracle weight rises from near zero to near one as the signal grows, the Stein weight tracks it almost exactly, and the fixed weight cannot.
+
+
 
 \begin{table*}
 \centering

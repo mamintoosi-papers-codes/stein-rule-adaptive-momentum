@@ -53,3 +53,4 @@ Thumbs.db
 # only the Neurocomputing submission bundle is published
 /els-paper/*
 !/els-paper/neurocomputing/
+els-paper/neurocomputing/manuscript.out
